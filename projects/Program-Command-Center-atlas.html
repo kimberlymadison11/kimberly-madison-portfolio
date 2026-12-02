@@ -1,62 +1,903 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Program Command Center: Project Atlas</title>
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f2f5f7;--card:#fff;--tx:#14213d;--mut:#5a6780;--bd:#d9e0e7;--ac:#0e7c86;--g:#2e9d6a;--y:#c98a00;--r:#d6453d;--gb:#e0f3ea;--yb:#fdf1d3;--rb:#fbe2df;--ab:#dff1f3}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1624;--card:#17213a;--tx:#eaf0f8;--mut:#9fb0c7;--bd:#2a3652;--ac:#4fc3cc;--g:#4fc088;--y:#f0b93a;--r:#ff7a6e;--gb:#14301f;--yb:#33290d;--rb:#3a1c19;--ab:#12333a}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1624;--card:#17213a;--tx:#eaf0f8;--mut:#9fb0c7;--bd:#2a3652;--ac:#4fc3cc;--g:#4fc088;--y:#f0b93a;--r:#ff7a6e;--gb:#14301f;--yb:#33290d;--rb:#3a1c19;--ab:#12333a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:900px;margin:0 auto;padding:16px 14px 40px}h1{font-size:22px;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding-bottom:4px}.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px}.tabs button.on{background:var(--tx);color:var(--bg)}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}@media(min-width:640px){.kpis{grid-template-columns:repeat(5,1fr)}}
-.kpi,.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}.card{margin-bottom:10px}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.nm{font-weight:600}.meta{font-size:12px;color:var(--mut)}
-.tag{font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap}
-.Green,.Done{background:var(--gb);color:var(--g)}.Amber,.At{background:var(--yb);color:var(--y)}.Red,.Blocked{background:var(--rb);color:var(--r)}.On{background:var(--ab);color:var(--ac)}.Not{background:var(--bd);color:var(--mut)}
-.pb{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin:8px 0 4px}.pb i{display:block;height:100%;background:var(--ac)}
-ul{margin:6px 0 0;padding-left:18px}li{margin:3px 0}
-.gantt{position:relative;margin:6px 0 0 0}.gr{position:relative;height:30px;margin:6px 0}.gl{font-size:12px;margin-bottom:2px}.gb{position:absolute;top:14px;height:12px;border-radius:6px;background:var(--bd);overflow:hidden}.gb i{display:block;height:100%;background:var(--ac)}
-.axis{position:relative;height:18px;font-size:10px;color:var(--mut)}.axis span{position:absolute;transform:translateX(-50%)}
-.today{position:absolute;top:18px;bottom:0;width:2px;background:var(--r);z-index:2}.dia{position:absolute;top:2px;width:12px;height:12px;transform:rotate(45deg) translateX(-4px);background:var(--ac)}
-select,textarea,.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px;font:inherit;font-size:13px}textarea{width:100%;min-height:260px}
-.chip{border-radius:999px;padding:6px 12px;margin:0 6px 8px 0}.chip.on{background:var(--tx);color:var(--bg)}
-.btn{border:0;background:var(--ac);color:var(--bg);border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;margin:8px 8px 0 0}.btn.s{background:var(--bd);color:var(--tx)}
-h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:14px 0 4px}.note{font-size:12px;color:var(--mut);margin-top:16px}
-.att{border-left:4px solid var(--r)}</style></head><body><main>
-<h1>Program Command Center</h1>
-<p class="sub">Project Atlas: a fictional multi-site ERP migration for Harborline Fulfillment · synthetic data · as of Nov 5, 2026</p>
-<div class="tabs" id="tabs"></div><div id="v"></div>
-<p class="note">All names, dates, and figures are fictional. The weekly update is written live by Claude from the program data and raw notes; a program manager should review it before it goes out.</p>
-</main>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Program Command Center — Project Atlas | Kimberly Madison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e2e8f0;
+      --ac: #0e7c86;
+      --ac-dark: #14213d;
+      --green: #16a34a;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display, button, select, input, .badge, th {
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .back-link {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ac-dark);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover { color: var(--ac); }
+    .meta-pill {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Header */
+    .page-header {
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ac);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .page-header h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      margin: 0 0 8px 0;
+      line-height: 1.15;
+    }
+    .subtitle {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .disclaimer {
+      font-size: 0.88rem;
+      color: #64748b;
+      background: #f1f5f9;
+      border-left: 3px solid var(--ac);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 0;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-label {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 4px 0;
+      color: var(--ac-dark);
+    }
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 18px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--ac-dark);
+      border-bottom-color: var(--ac);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      margin-bottom: 24px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.green { background: var(--green-bg); color: var(--green); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+    .badge.red { background: var(--red-bg); color: var(--red); }
+    .badge.blue { background: var(--blue-bg); color: var(--blue); }
+
+    /* Gantt Chart */
+    .gantt-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .filter-pill.active {
+      background: var(--ac-dark);
+      color: #fff;
+      border-color: var(--ac-dark);
+    }
+    .gantt-scroll {
+      overflow-x: auto;
+    }
+    .gantt-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+    }
+    .gantt-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .gantt-table th.wk {
+      text-align: center;
+      width: 5.5%;
+    }
+    .gantt-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+    .gantt-track {
+      position: relative;
+      height: 28px;
+      background: repeating-linear-gradient(
+        to right,
+        transparent,
+        transparent calc(100% / 12 - 1px),
+        #f1f5f9 calc(100% / 12 - 1px),
+        #f1f5f9 calc(100% / 12)
+      );
+      border-radius: 6px;
+    }
+    .today-line {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      left: 54%;
+      width: 2px;
+      background: var(--red);
+      z-index: 2;
+    }
+    .gantt-bar {
+      position: absolute;
+      top: 4px;
+      height: 20px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .gantt-bar:hover { transform: scaleY(1.08); }
+    .bar-green { background: var(--green); }
+    .bar-amber { background: var(--amber); }
+    .bar-red { background: var(--red); }
+    .bar-blue { background: var(--blue); }
+
+    .detail-drawer {
+      margin-top: 16px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* RAID Log */
+    .raid-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .raid-toolbar select, .raid-toolbar input {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .raid-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .raid-table th {
+      text-align: left;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--line);
+    }
+    .raid-table td {
+      padding: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+    .btn-primary {
+      background: var(--ac-dark);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--ac); }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .add-raid-form {
+      display: grid;
+      grid-template-columns: 110px 1fr 140px 140px auto;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 820px) {
+      .add-raid-form { grid-template-columns: 1fr; }
+    }
+    .add-raid-form input, .add-raid-form select {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Executive Status Generator */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 820px) {
+      .exec-grid { grid-template-columns: 1fr; }
+    }
+    .control-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .control-box label {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .control-box select, .control-box textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .briefing-output {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      white-space: pre-wrap;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← Back to Kimberly Madison Portfolio</a>
+    <span class="meta-pill">Project Atlas • Multi-Site ERP Rollout</span>
+  </div>
+
+  <header class="page-header">
+    <div class="kicker">Program Management &amp; Operational Execution</div>
+    <h1>Program Command Center</h1>
+    <p class="subtitle">Project Atlas: a multi-site ERP &amp; WMS migration for Harborline Fulfillment &bull; synthetic operational dataset &bull; as of Nov 5, 2026</p>
+    <p class="disclaimer">All names, dates, and figures are synthetic operational examples modeled on multi-site ERP/4PL transformations. Use the interactive timeline, RAID log, and executive status generator below to inspect rollout health.</p>
+  </header>
+
+  <!-- KPI Strip -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Overall Rollout Health</div>
+      <div class="kpi-value" style="color: var(--amber);">AMBER</div>
+      <div class="kpi-sub">4 of 5 workstreams on track; EDI cutover flagged</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Fulfillment Sites Live</div>
+      <div class="kpi-value">4 / 6</div>
+      <div class="kpi-sub">Reno, Dallas, Newark &amp; Savannah live</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Open High-Priority RAIDs</div>
+      <div class="kpi-value" id="kpi-raid-count">3</div>
+      <div class="kpi-sub">2 Risks, 1 Dependency requiring sign-off</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Target Final Cutover</div>
+      <div class="kpi-value">Dec 18</div>
+      <div class="kpi-sub">78% overall milestone completion</div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('gantt', this)">1. Rollout Gantt Timeline</button>
+    <button class="tab-btn" onclick="switchTab('raid', this)">2. Live RAID Log</button>
+    <button class="tab-btn" onclick="switchTab('briefing', this)">3. Executive Status Generator</button>
+  </nav>
+
+  <!-- TAB 1: GANTT CHART -->
+  <section id="panel-gantt" class="panel active">
+    <div class="card">
+      <div class="card-header">
+        <h2>12-Week Implementation Schedule (Sep 21 – Dec 18, 2026)</h2>
+        <div class="gantt-controls">
+          <button class="filter-pill active" onclick="filterGantt('ALL', this)">All Workstreams</button>
+          <button class="filter-pill" onclick="filterGantt('AMBER', this)">At Risk / Watch</button>
+          <button class="filter-pill" onclick="filterGantt('GREEN', this)">On Track</button>
+        </div>
+      </div>
+
+      <div class="gantt-scroll">
+        <table class="gantt-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Workstream / Site</th>
+              <th style="width: 14%;">Owner</th>
+              <th style="width: 12%;">Status</th>
+              <th class="wk">W1</th><th class="wk">W2</th><th class="wk">W3</th><th class="wk">W4</th>
+              <th class="wk">W5</th><th class="wk">W6</th><th class="wk">W7</th><th class="wk">W8</th>
+              <th class="wk">W9</th><th class="wk">W10</th><th class="wk">W11</th><th class="wk">W12</th>
+            </tr>
+          </thead>
+          <tbody id="gantt-body"></tbody>
+        </table>
+      </div>
+
+      <div class="detail-drawer" id="gantt-detail">
+        <div>
+          <strong class="font-display" id="detail-title">Click any timeline bar above to inspect milestone notes</strong>
+          <div style="font-size: 0.9rem; color: var(--muted);" id="detail-desc">Red vertical line marks current reporting week (Week 7 — Nov 5, 2026).</div>
+        </div>
+        <span class="badge blue" id="detail-badge">Interactive Schedule</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: RAID LOG -->
+  <section id="panel-raid" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>Program RAID Log (Risks, Actions, Issues, Dependencies)</h2>
+        <button class="btn-outline" onclick="exportRaidCsv()">Export RAID CSV</button>
+      </div>
+
+      <div class="raid-toolbar">
+        <select id="raid-type-filter" onchange="renderRaid()">
+          <option value="ALL">All Types</option>
+          <option value="Risk">Risks</option>
+          <option value="Action">Actions</option>
+          <option value="Issue">Issues</option>
+          <option value="Dependency">Dependencies</option>
+        </select>
+        <select id="raid-sev-filter" onchange="renderRaid()">
+          <option value="ALL">All Severities</option>
+          <option value="High">High Severity</option>
+          <option value="Medium">Medium Severity</option>
+          <option value="Low">Low Severity</option>
+        </select>
+        <input type="text" id="raid-search" placeholder="Search owner or description..." oninput="renderRaid()" />
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="raid-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Description &amp; Mitigation Plan</th>
+              <th>Owner</th>
+              <th>Severity</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="raid-body"></tbody>
+        </table>
+      </div>
+
+      <form class="add-raid-form" onsubmit="addRaidItem(event)">
+        <select id="new-raid-type">
+          <option value="Risk">Risk</option>
+          <option value="Action">Action</option>
+          <option value="Issue">Issue</option>
+          <option value="Dependency">Dependency</option>
+        </select>
+        <input type="text" id="new-raid-desc" placeholder="Add new risk, blocker, or action item..." required />
+        <input type="text" id="new-raid-owner" placeholder="Owner (e.g. Eng Lead)" required />
+        <select id="new-raid-sev">
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <button type="submit" class="btn-primary">+ Log Item</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXECUTIVE STATUS GENERATOR -->
+  <section id="panel-briefing" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>Automated Executive Weekly Briefing</h2>
+        <button class="btn-primary" onclick="copyBriefing(this)">Copy Executive Summary</button>
+      </div>
+
+      <div class="exec-grid">
+        <div class="control-box">
+          <div>
+            <label for="audience-select">Target Audience</label>
+            <select id="audience-select" onchange="generateBriefing()">
+              <option value="exec">Executive Steering Committee (Concise &amp; Metric-Driven)</option>
+              <option value="ops">Site Operations &amp; 4PL Leads (Tactical &amp; Cutover-Focused)</option>
+              <option value="finance">Finance &amp; Billing Governance (Recon &amp; SLA Focus)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pm-notes">Program Manager Field Notes (Optional)</label>
+            <textarea id="pm-notes" rows="4" placeholder="Add live notes (e.g., 'Chicago UAT signed off early; carrier sandbox passes 99.4% order sync')..." oninput="generateBriefing()">Chicago WMS sandbox load testing passed at 99.4% throughput; awaiting final 3PL carrier EDI token from partner IT by Friday.</textarea>
+          </div>
+          <button class="btn-outline" onclick="generateBriefing()">Refresh Briefing</button>
+        </div>
+
+        <div class="briefing-output" id="briefing-text"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <script>
-const D={"asof":"2026-11-05","tasks":[{"ws":"Data Migration","name":"Inventory and SKU cleansing","owner":"Priya Shah","start":"2026-09-08","end":"2026-10-30","pct":100,"status":"Done"},{"ws":"Data Migration","name":"Mock load 1","owner":"Priya Shah","start":"2026-10-05","end":"2026-10-30","pct":100,"status":"Done"},{"ws":"Data Migration","name":"Mock load 2","owner":"Priya Shah","start":"2026-11-02","end":"2026-12-04","pct":35,"status":"At risk"},{"ws":"Data Migration","name":"Customer and vendor master migration","owner":"Priya Shah","start":"2026-10-19","end":"2026-12-11","pct":40,"status":"On track"},{"ws":"Data Migration","name":"Final cutover load rehearsal","owner":"Priya Shah","start":"2026-12-07","end":"2027-01-08","pct":0,"status":"Not started"},{"ws":"Integrations","name":"Carrier API integrations","owner":"Marcus Webb","start":"2026-09-21","end":"2026-12-04","pct":55,"status":"Blocked"},{"ws":"Integrations","name":"Marketplace connectors","owner":"Marcus Webb","start":"2026-10-05","end":"2026-12-18","pct":50,"status":"On track"},{"ws":"Integrations","name":"Customer tracking portal","owner":"Marcus Webb","start":"2026-10-26","end":"2027-01-08","pct":25,"status":"At risk"},{"ws":"Integrations","name":"Integration security review","owner":"Marcus Webb","start":"2026-11-09","end":"2026-11-25","pct":0,"status":"Not started"},{"ws":"Finance and Billing","name":"Chart of accounts mapping","owner":"Elena Park","start":"2026-08-24","end":"2026-10-09","pct":100,"status":"Done"},{"ws":"Finance and Billing","name":"Billing rate tables","owner":"Elena Park","start":"2026-09-14","end":"2026-11-20","pct":60,"status":"At risk"},{"ws":"Finance and Billing","name":"Parallel billing test","owner":"Elena Park","start":"2026-12-01","end":"2027-01-08","pct":0,"status":"Not started"},{"ws":"Finance and Billing","name":"Month-end close dry run","owner":"Elena Park","start":"2026-12-14","end":"2026-12-23","pct":0,"status":"Not started"},{"ws":"Warehouse Operations","name":"Warehouse process redesign","owner":"Tomás Reyes","start":"2026-08-31","end":"2026-10-23","pct":100,"status":"Done"},{"ws":"Warehouse Operations","name":"Peak season freeze plan","owner":"Tomás Reyes","start":"2026-10-12","end":"2026-11-13","pct":70,"status":"On track"},{"ws":"Warehouse Operations","name":"Scanner and device rollout, pilot site","owner":"Tomás Reyes","start":"2026-11-02","end":"2026-12-11","pct":30,"status":"On track"},{"ws":"Warehouse Operations","name":"UAT scripts and scenarios","owner":"Tomás Reyes","start":"2026-11-09","end":"2026-12-11","pct":10,"status":"On track"},{"ws":"Warehouse Operations","name":"UAT execution","owner":"Tomás Reyes","start":"2026-12-14","end":"2027-01-08","pct":0,"status":"Not started"},{"ws":"Change and Training","name":"Stakeholder and impact assessment","owner":"Dana Cole","start":"2026-09-01","end":"2026-10-16","pct":100,"status":"Done"},{"ws":"Change and Training","name":"Training content build","owner":"Dana Cole","start":"2026-10-12","end":"2026-12-11","pct":45,"status":"On track"},{"ws":"Change and Training","name":"Super-user network","owner":"Dana Cole","start":"2026-10-26","end":"2026-12-18","pct":30,"status":"At risk"},{"ws":"Change and Training","name":"Pilot site end-user training","owner":"Dana Cole","start":"2027-01-04","end":"2027-01-15","pct":0,"status":"Not started"},{"ws":"Cutover and Go-Live","name":"Cutover plan and runbook","owner":"Sam Okoro","start":"2026-10-19","end":"2026-12-18","pct":40,"status":"On track"},{"ws":"Cutover and Go-Live","name":"Go/no-go criteria","owner":"Sam Okoro","start":"2026-11-16","end":"2026-12-11","pct":0,"status":"Not started"},{"ws":"Cutover and Go-Live","name":"Pilot go-live, Sunnyvale","owner":"Sam Okoro","start":"2027-01-19","end":"2027-01-19","pct":0,"status":"Not started"},{"ws":"Cutover and Go-Live","name":"Pilot hypercare","owner":"Sam Okoro","start":"2027-01-19","end":"2027-02-12","pct":0,"status":"Not started"},{"ws":"Cutover and Go-Live","name":"Wave 2 prep, Louisville and Reno","owner":"Sam Okoro","start":"2027-01-25","end":"2027-03-12","pct":0,"status":"Not started"},{"ws":"Cutover and Go-Live","name":"Wave 3 prep, Toronto","owner":"Sam Okoro","start":"2027-03-22","end":"2027-05-07","pct":0,"status":"Not started"}],"ms":[{"name":"Design sign-off","date":"2026-09-18","status":"Done"},{"name":"Mock load 1 complete","date":"2026-10-30","status":"Done"},{"name":"Mock load 2 complete","date":"2026-12-04","status":"At risk"},{"name":"UAT complete","date":"2027-01-08","status":"On track"},{"name":"Pilot go-live, Sunnyvale","date":"2027-01-19","status":"On track"},{"name":"Wave 2 go-live, Louisville and Reno","date":"2027-03-16","status":"On track"},{"name":"Wave 3 go-live, Toronto","date":"2027-05-11","status":"On track"},{"name":"Hypercare exit","date":"2027-06-11","status":"On track"}],"raid":[{"id":"R-01","type":"Risk","text":"About 30% of SKU records failed validation in mock load 1; the same pattern could repeat in mock load 2.","owner":"Priya Shah","sev":"High","due":"2026-11-20","status":"Open"},{"id":"I-02","type":"Issue","text":"Carrier sandbox access is delayed until Nov 20, blocking carrier API testing.","owner":"Marcus Webb","sev":"High","due":"2026-11-20","status":"Open"},{"id":"R-03","type":"Risk","text":"Pilot-site training overlaps with holiday peak, limiting the hours operators can be pulled off the floor.","owner":"Dana Cole","sev":"High","due":"2026-12-04","status":"Open"},{"id":"D-04","type":"Dependency","text":"Finance month-end close freeze (Dec 28 to Jan 4) overlaps pilot readiness checks.","owner":"Elena Park","sev":"Medium","due":"2026-12-14","status":"Open"},{"id":"I-05","type":"Issue","text":"Legacy billing rate tables are incomplete for 14 enterprise customers.","owner":"Elena Park","sev":"High","due":"2026-11-20","status":"Open"},{"id":"R-06","type":"Risk","text":"Implementation partner has two consultants rolling off in December.","owner":"Sam Okoro","sev":"Medium","due":"2026-12-01","status":"Open"},{"id":"DC-07","type":"Decision","text":"Run one cycle of parallel billing before pilot go-live, or cut over directly?","owner":"Sam Okoro","sev":"Medium","due":"2026-11-18","status":"Pending"},{"id":"DC-08","type":"Decision","text":"Pilot cutover on a weekend or midweek low-volume window?","owner":"Tomás Reyes","sev":"Medium","due":"2026-11-25","status":"Pending"},{"id":"R-09","type":"Risk","text":"Change fatigue among floor leads after three process changes this year.","owner":"Dana Cole","sev":"Low","due":"2026-12-18","status":"Open"},{"id":"D-10","type":"Dependency","text":"Security review must finish before any integration goes live.","owner":"Marcus Webb","sev":"Medium","due":"2026-11-25","status":"Open"}],"notes":"Data (Priya): mock 2 started Monday. Still seeing validation fails on dimensions and unit-of-measure for older SKUs, maybe 25-30% again. Cleansing rules from mock 1 only fixed about half. Vendor master looks fine. Need ops to confirm which discontinued SKUs we can drop.\nIntegrations (Marcus): carrier sandbox STILL not provisioned, vendor says Nov 20. Can’t test labels or tracking events until then. Marketplace connectors going well, two of four done. Tracking portal design needs customer-service input, haven’t gotten it. Security review slot booked for week of Nov 9.\nFinance (Elena): rate tables are the problem. 14 enterprise customers have custom rates stored in spreadsheets, not the legacy system. Working through them with account managers. Chart of accounts is done and signed off.\nWarehouse (Tomás): peak freeze plan almost final, ops leaders supportive. Scanners for pilot site arrive Nov 16. UAT scripts started, need two more floor reps. Worried about pulling people for UAT during peak.\nChange (Dana): training content about half built. Super-user list has 9 of the 15 names we need; two sites haven’t nominated anyone. Floor leads are tired, lots of change this year.\nCutover (Sam): runbook draft is 40% done. Two partner consultants leave in December, need a replacement plan. Need a decision on parallel billing by Nov 18 or we lose time on the test plan."};const $=s=>document.querySelector(s);
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-const M3=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const dt=s=>new Date(s+"T00:00:00"),DAY=864e5,days=(a,b)=>Math.round((dt(b)-dt(a))/DAY);
-const fd=s=>{const d=dt(s);return M3[d.getMonth()]+" "+d.getDate()};
-const cls=s=>({"Done":"Done","On track":"On","At risk":"At","Blocked":"Blocked","Not started":"Not"}[s]);
-const WS=[...new Set(D.tasks.map(t=>t.ws))];
-const dur=t=>Math.max(1,days(t.start,t.end)+1);
-function wpct(ts){const w=ts.reduce((s,t)=>s+dur(t),0);return Math.round(ts.reduce((s,t)=>s+t.pct*dur(t),0)/w)}
-function rag(ts){const b=ts.filter(t=>t.status==="Blocked").length,r=ts.filter(t=>t.status==="At risk").length;return b>0||r>=2?"Red":r>0?"Amber":"Green"}
-const wt=w=>D.tasks.filter(t=>t.ws===w);function prag(){const r=WS.map(w=>rag(wt(w)));return r.filter(x=>x==="Red").length>=2?"Red":r.some(x=>x!=="Green")?"Amber":"Green"}
-const open=D.raid.filter(r=>r.status!=="Closed"),pilot=days(D.asof,"2027-01-19");
-const flagged=D.tasks.filter(t=>t.status==="Blocked"||t.status==="At risk");
-let tab="Overview",wf="All",rf="All",tf="All",OUT=null;
-const TABS=["Overview","Timeline","Tasks","RAID log","Weekly update"];
-function tabs(){$("#tabs").innerHTML=TABS.map(t=>`<button class="${t===tab?"on":""}" onclick="tab='${t}';go()">${t}</button>`).join("")}
-function overview(){const o=wpct(D.tasks),orag=prag();
- return`<div class="kpis"><div class="kpi"><b>${o}%</b><span>Overall complete</span></div><div class="kpi"><b><span class="tag ${orag}">${orag}</span></b><span>Program health</span></div><div class="kpi"><b>${pilot}</b><span>Days to pilot go-live</span></div><div class="kpi"><b>${flagged.length}</b><span>Tasks blocked or at risk</span></div><div class="kpi"><b>${open.length}</b><span>Open RAID items</span></div></div>`+needs()+
- WS.map(w=>{const ts=wt(w),r=rag(ts),f=ts.filter(t=>t.status==="Blocked"||t.status==="At risk");return`<div class="card"><div class="row"><div><div class="nm">${w}</div><div class="meta">Owner: ${ts[0].owner}</div></div><span class="tag ${r}">${r}</span></div><div class="pb"><i style="width:${wpct(ts)}%"></i></div><div class="meta">${wpct(ts)}% complete · ${ts.filter(t=>t.status==="Done").length} of ${ts.length} tasks done</div>${f.length?`<ul>${f.map(t=>`<li>${esc(t.name)} <span class="tag ${cls(t.status)}">${t.status}</span></li>`).join("")}</ul>`:""}${r==="Red"?'<div class="meta" style="margin-top:8px"><b>Escalation recommended.</b> See Needs attention above.</div>':""}</div>`}).join("")}
-function timeline(){const a="2026-08-17",b="2027-06-30",tot=days(a,b),P=d=>(days(a,d)/tot*100).toFixed(2);
- let ax="";for(let y=2026,m=7;!(y===2027&&m>5);m++){if(m>11){m=0;y++}const d=y+"-"+String(m+1).padStart(2,"0")+"-01";if(d>a&&d<=b)ax+=`<span style="left:${P(d)}\%">${M3[m]}</span>`;if(y===2027&&m===5)break}
- return`<div class="card"><div class="gantt"><div class="axis">${ax}</div><div class="today" style="left:${P(D.asof)}%" title="Today"></div><div style="position:relative;height:18px">${D.ms.map(m=>`<div class="dia" style="left:${P(m.date)}%" title="${esc(m.name)}, ${fd(m.date)}"></div>`).join("")}</div>`+
- WS.map(w=>{const ts=wt(w),s=ts.map(t=>t.start).sort()[0],e=ts.map(t=>t.end).sort().slice(-1)[0];return`<div class="gr"><div class="gl">${w}</div><div class="gb" style="left:${P(s)}\%;width:${Math.max(1,P(e)-P(s))}%"><i style="width:${wpct(ts)}%"></i></div></div>`}).join("")+`</div><div class="meta">Red line: today. Diamonds: milestones.</div></div>
- <div class="card"><b>Milestones</b>${D.ms.map(m=>`<div class="row" style="margin-top:8px"><div>${esc(m.name)}<div class="meta">${fd(m.date)}, ${days(D.asof,m.date)} days</div></div><span class="tag ${cls(m.status)}">${m.status}</span></div>`).join("")}</div>`}
-function tasks(){const L=D.tasks.filter(t=>(wf==="All"||t.ws===wf)&&(tf==="All"||t.status===tf));
- return`<select onchange="wf=this.value;go()"><option>All</option>${WS.map(w=>`<option ${w===wf?"selected":""}>${w}</option>`).join("")}</select><div style="margin:10px 0">${["All","Blocked","At risk","On track","Not started","Done"].map(s=>`<button class="chip ${s===tf?"on":""}" onclick="tf='${s}';go()">${s}</button>`).join("")}</div>`+
- L.map(t=>`<div class="card"><div class="row"><div class="nm">${esc(t.name)}</div><span class="tag ${cls(t.status)}">${t.status}</span></div><div class="meta">${t.ws} ·${t.owner} · ${fd(t.start)} to${fd(t.end)}</div><div class="pb"><i style="width:${t.pct}%"></i></div><div class="meta">${t.pct}% complete</div>${isF(t)?ctaBlock(t):""}</div>`).join("")} function raid(){const L=D.raid.filter(r=>rf==="All"\vert{}\vert{}r.type===rf).sort((a,b)=>({High:0,Medium:1,Low:2}[a.sev]-{High:0,Medium:1,Low:2}[b.sev])); return`<div>${["All","Risk","Issue","Dependency","Decision"].map(s=>`<button class="chip ${s===rf?"on":""}" onclick="rf='${s}';go()">${s}</button>`).join("")}</div>`+L.map(r=>`<div class="card"><div class="row"><div class="nm">${r.id} ·${r.type}</div><span class="tag ${r.sev==="High"?"Red":r.sev==="Medium"?"Amber":"Not"}">${r.sev}</span></div><div style="margin:4px 0">${esc(r.text)}</div><div class="meta">Owner: ${r.owner} · Due ${fd(r.due)} ·${r.status}</div></div>`).join("")}
-function weekly(){return`<p class="meta">Edit the raw notes below (they’re deliberately messy, like real ones), then generate the executive update.</p><textarea id="nt">${esc(D.notes)}</textarea><div><button class="btn" onclick="gen()">✨ Generate executive update</button></div><div id="out">${outH()}</div>`} function li(a){return(a\vert{}\vert{}[]).map(x=>`<li>${esc(x)}</li>`).join("")}
-function outH(){const o=OUT;if(!o)return"";if(o.loading)return'<p class="meta">Claude is reading the program data and notes…</p>';if(o.error)return`<p class
+  // --- DATA ---
+  const ganttTasks = [
+    {
+      id: "WS-1",
+      name: "Core ERP Ledger & Billing Sync",
+      owner: "Finance & Data",
+      status: "GREEN",
+      start: 0,
+      span: 4,
+      pct: "100%",
+      notes: "Completed on schedule in Week 4. Automated invoice reconciliation verified across 100% of test SKUs."
+    },
+    {
+      id: "WS-2",
+      name: "Wave 1 Sites: Reno & Dallas Cutover",
+      owner: "Site Ops West",
+      status: "GREEN",
+      start: 2,
+      span: 4,
+      pct: "100%",
+      notes: "Both facilities live with zero P1 fulfillment disruptions. Pick-pack SLA improved by 14% post-cutover."
+    },
+    {
+      id: "WS-3",
+      name: "Wave 2 Sites: Newark & Savannah",
+      owner: "Site Ops East",
+      status: "GREEN",
+      start: 4,
+      span: 4,
+      pct: "95%",
+      notes: "Cutover complete; final cycle-count variance audit closing this Friday."
+    },
+    {
+      id: "WS-4",
+      name: "4PL Carrier EDI & ASN Integration",
+      owner: "Engineering / 4PL",
+      status: "AMBER",
+      start: 5,
+      span: 5,
+      pct: "65%",
+      notes: "AT RISK: Partner carrier sandbox credential delay pushed end-to-end ASN validation by 4 days. Daily standup instituted."
+    },
+    {
+      id: "WS-5",
+      name: "Wave 3 Final Cutover: Chicago & Toronto",
+      owner: "Program Lead",
+      status: "AMBER",
+      start: 7,
+      span: 5,
+      pct: "40%",
+      notes: "Contingent on WS-4 EDI sign-off by Nov 13. Parallel manual fallback playbook staged and approved."
+    }
+  ];
+
+  let raidItems = [
+    {
+      id: "R-101",
+      type: "Risk",
+      desc: "4PL carrier EDI sandbox token delay could compress UAT window for Chicago & Toronto Wave 3 cutover.",
+      mitigation: "Escalated to carrier VP; staged CSV batch fallback tested for Day-1 continuity.",
+      owner: "Eng & 4PL Lead",
+      severity: "High",
+      status: "Mitigating"
+    },
+    {
+      id: "D-104",
+      type: "Dependency",
+      desc: "Finance sign-off required on multi-currency tax mapping for Toronto cross-border shipments.",
+      mitigation: "Tax workshop scheduled Nov 7 with Controller & ERP solutions architect.",
+      owner: "Finance Ops",
+      severity: "High",
+      status: "Open"
+    },
+    {
+      id: "I-108",
+      type: "Issue",
+      desc: "Legacy barcode scanners in Savannah receiving dock experienced intermittent Wi-Fi roaming drops.",
+      mitigation: "Replaced 6 legacy units with handheld RF terminals; zero drops in past 48 hours.",
+      owner: "Site IT",
+      severity: "Medium",
+      status: "Resolved"
+    },
+    {
+      id: "A-112",
+      type: "Action",
+      desc: "Publish executive hypercare escalation matrix and weekend cutover roster for Wave 3.",
+      mitigation: "Draft complete; circulating to regional directors for final sign-off.",
+      owner: "K. Madison",
+      severity: "Medium",
+      status: "In Progress"
+    },
+    {
+      id: "R-115",
+      type: "Risk",
+      desc: "Peak holiday volume freeze begins Dec 20; zero tolerance for post-Dec 18 schema changes.",
+      mitigation: "Hard code-freeze locked for Dec 14 with 4-day hypercare buffer.",
+      owner: "Program Lead",
+      severity: "High",
+      status: "Monitoring"
+    }
+  ];
+
+  // --- TABS ---
+  function switchTab(tabName, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + tabName).classList.add('active');
+  }
+
+  // --- GANTT RENDER ---
+  function renderGantt(filter = 'ALL') {
+    const tbody = document.getElementById('gantt-body');
+    tbody.innerHTML = '';
+
+    const filtered = filter === 'ALL' ? ganttTasks : ganttTasks.filter(t => t.status === filter);
+
+    filtered.forEach(task => {
+      const tr = document.createElement('tr');
+      const leftPct = (task.start / 12) * 100;
+      const widthPct = (task.span / 12) * 100;
+      const badgeClass = task.status === 'GREEN' ? 'green' : (task.status === 'AMBER' ? 'amber' : 'red');
+      const barClass = task.status === 'GREEN' ? 'bar-green' : (task.status === 'AMBER' ? 'bar-amber' : 'bar-red');
+
+      tr.innerHTML = `
+        <td><strong>${task.name}</strong></td>
+        <td style="color: var(--muted);">${task.owner}</td>
+        <td><span class="badge ${badgeClass}">${task.status} (${task.pct})</span></td>
+        <td colspan="12">
+          <div class="gantt-track">
+            <div class="today-line" title="Current Date: Nov 5, 2026"></div>
+            <div class="gantt-bar ${barClass}" style="left: ${leftPct}%; width: ${widthPct}%;" onclick="selectGanttTask('${task.id}')">
+              ${task.id} • ${task.pct}
+            </div>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function filterGantt(status, btn) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderGantt(status);
+  }
+
+  function selectGanttTask(id) {
+    const task = ganttTasks.find(t => t.id === id);
+    if (!task) return;
+    document.getElementById('detail-title').textContent = `${task.id}: ${task.name} (${task.owner})`;
+    document.getElementById('detail-desc').textContent = task.notes;
+    const badge = document.getElementById('detail-badge');
+    badge.className = `badge ${task.status === 'GREEN' ? 'green' : 'amber'}`;
+    badge.textContent = `${task.status} • ${task.pct} Complete`;
+  }
+
+  // --- RAID RENDER ---
+  function renderRaid() {
+    const typeF = document.getElementById('raid-type-filter').value;
+    const sevF = document.getElementById('raid-sev-filter').value;
+    const q = document.getElementById('raid-search').value.toLowerCase().trim();
+    const tbody = document.getElementById('raid-body');
+    tbody.innerHTML = '';
+
+    const filtered = raidItems.filter(item => {
+      if (typeF !== 'ALL' && item.type !== typeF) return false;
+      if (sevF !== 'ALL' && item.severity !== sevF) return false;
+      if (q && !(`${item.desc} ${item.owner} ${item.mitigation}`).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    filtered.forEach(item => {
+      const sevClass = item.severity === 'High' ? 'red' : (item.severity === 'Medium' ? 'amber' : 'blue');
+      const stClass = item.status === 'Resolved' ? 'green' : 'blue';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${item.id}</strong></td>
+        <td><span class="badge blue">${item.type}</span></td>
+        <td>
+          <div><strong>${item.desc}</strong></div>
+          <div style="font-size: 0.84rem; color: var(--muted); margin-top: 3px;">Mitigation: ${item.mitigation}</div>
+        </td>
+        <td>${item.owner}</td>
+        <td><span class="badge ${sevClass}">${item.severity}</span></td>
+        <td><span class="badge ${stClass}">${item.status}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const highOpen = raidItems.filter(i => i.severity === 'High' && i.status !== 'Resolved').length;
+    document.getElementById('kpi-raid-count').textContent = highOpen;
+  }
+
+  function addRaidItem(e) {
+    e.preventDefault();
+    const type = document.getElementById('new-raid-type').value;
+    const desc = document.getElementById('new-raid-desc').value.trim();
+    const owner = document.getElementById('new-raid-owner').value.trim();
+    const severity = document.getElementById('new-raid-sev').value;
+    if (!desc || !owner) return;
+
+    const prefix = type.charAt(0).toUpperCase();
+    const num = 116 + raidItems.length;
+    raidItems.unshift({
+      id: `${prefix}-${num}`,
+      type,
+      desc,
+      mitigation: "Assigned for immediate triage in daily standup.",
+      owner,
+      severity,
+      status: "Open"
+    });
+
+    document.getElementById('new-raid-desc').value = '';
+    document.getElementById('new-raid-owner').value = '';
+    renderRaid();
+    generateBriefing();
+  }
+
+  function exportRaidCsv() {
+    const rows = [["ID", "Type", "Description", "Mitigation", "Owner", "Severity", "Status"]];
+    raidItems.forEach(i => rows.push([i.id, i.type, `"${i.desc}"`, `"${i.mitigation}"`, i.owner, i.severity, i.status]));
+    const csv = rows.map(r => r.join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "project-atlas-raid-log.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // --- EXECUTIVE BRIEFING GENERATOR ---
+  function generateBriefing() {
+    const audience = document.getElementById('audience-select').value;
+    const notes = document.getElementById('pm-notes').value.trim();
+    const highItems = raidItems.filter(i => i.severity === 'High' && i.status !== 'Resolved');
+
+    let header = "";
+    let focus = "";
+
+    if (audience === 'exec') {
+      header = "PROJECT ATLAS — EXECUTIVE STEERING COMMITTEE UPDATE (AS OF NOV 5, 2026)\nOverall Status: AMBER | Sites Live: 4 of 6 (67%) | Target Completion: Dec 18, 2026";
+      focus = "• Commercial & SLA Impact: Wave 1 & 2 sites (Reno, Dallas, Newark, Savannah) are operating at 99.6% order accuracy with zero customer SLA penalties.\n• Schedule Variance: 4PL Carrier EDI sandbox delay has shifted Wave 3 UAT buffer by 4 days; CSV fallback is staged to protect the Dec 18 holiday freeze deadline.";
+    } else if (audience === 'ops') {
+      header = "PROJECT ATLAS — SITE OPERATIONS & 4PL CUTOVER BRIEFING (AS OF NOV 5, 2026)\nOverall Status: AMBER | Active Cutover Prep: Chicago & Toronto (Wave 3)";
+      focus = "• Floor Readiness: Savannah RF scanner swap resolved Wi-Fi roaming drops; Wave 1 & 2 picking throughput is +14% above baseline.\n• Cutover Action Required: Confirm weekend hypercare shift rosters and validate manual ASN upload drills before Nov 13.";
+    } else {
+      header = "PROJECT ATLAS — FINANCE & BILLING GOVERNANCE SUMMARY (AS OF NOV 5, 2026)\nOverall Status: AMBER | Ledger Sync: 100% Reconciled";
+      focus = "• Revenue & Billing Integrity: Core ERP ledger and automated 4PL invoice matching are live across all 4 active warehouses with zero unbilled variance.\n• Governance Blocker: Multi-currency cross-border tax mapping for Toronto requires Controller sign-off by Nov 7.";
+    }
+
+    const raidLines = highItems.map(i => `• [${i.id} - ${i.type}] ${i.desc} (Owner: ${i.owner})`).join("\n");
+    const noteBlock = notes ? `\nLIVE FIELD NOTES:\n• ${notes}\n` : "";
+
+    document.getElementById('briefing-text').textContent =
+`${header}
+
+KEY HIGHLIGHTS & WORKSTREAM STATUS:
+${focus}
+${noteBlock}
+TOP ESCALATIONS & HIGH-PRIORITY ITEMS (${highItems.length}):
+${raidLines}
+
+NEXT 7-DAY MILESTONES:
+1. Close 4PL carrier EDI token validation (Target: Nov 8)
+2. Complete Toronto cross-border tax sign-off with Finance (Target: Nov 7)
+3. Lock Wave 3 go/no-go readiness checklist for Chicago & Toronto (Target: Nov 13)`;
+  }
+
+  function copyBriefing(btn) {
+    const text = document.getElementById('briefing-text').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = orig, 1800);
+    });
+  }
+
+  // Init
+  renderGantt('ALL');
+  renderRaid();
+  generateBriefing();
+</script>
+</body>
+</html>
