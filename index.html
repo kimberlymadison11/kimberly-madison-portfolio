@@ -10,19 +10,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
+    /* Adaptive Theme Variables for Light & Dark Mode */
+    :root {
+      --km-surface: #ffffff;
+      --km-surface-alt: #f8fafc;
+      --km-text: #111827;
+      --km-text-muted: #4b5563;
+      --km-border: #e2e8f0;
+      --km-accent: #0e7c86;
+      --km-green: #15803d;
+      --km-amber: #b45309;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --km-surface: #181c24;
+        --km-surface-alt: #1f2430;
+        --km-text: #f3f4f6;
+        --km-text-muted: #cbd5e1;
+        --km-border: #2e3545;
+        --km-accent: #38bdf8;
+        --km-green: #4ade80;
+        --km-amber: #fbbf24;
+      }
+    }
+
     /* Navigation Book a Call CTA Button */
     .nav-btn-cta {
-      background: #111827 !important;
+      background: #0e7c86 !important;
       color: #ffffff !important;
-      border-color: #111827 !important;
+      border-color: #0e7c86 !important;
       font-weight: 700 !important;
       padding: 7px 14px !important;
       border-radius: 8px !important;
       transition: background 0.18s ease, transform 0.18s ease;
     }
     .nav-btn-cta:hover {
-      background: #0e7c86 !important;
-      border-color: #0e7c86 !important;
+      background: #0b636b !important;
+      border-color: #0b636b !important;
       color: #ffffff !important;
       transform: translateY(-1px);
     }
@@ -33,7 +58,7 @@
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--ac, #0e7c86);
+      color: var(--km-accent);
       margin-bottom: 12px;
     }
 
@@ -53,9 +78,9 @@
       font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 0.82rem;
       font-weight: 600;
-      background: var(--card, #ffffff);
-      color: var(--ink, #111827);
-      border: 1px solid var(--line, #e2e8f0);
+      background: var(--km-surface);
+      color: var(--km-text);
+      border: 1px solid var(--km-border);
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -110,29 +135,46 @@
       }
     }
     .rec-grid .rec-item {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: var(--km-surface) !important;
+      color: var(--km-text) !important;
+      border: 1px solid var(--km-border) !important;
       border-radius: 12px;
       padding: 22px;
       margin-bottom: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
     .rec-grid .rec-item .category {
       align-self: flex-start;
+      display: inline-block;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: rgba(14, 124, 134, 0.14) !important;
+      color: var(--km-accent) !important;
     }
     .rec-grid .rec-item blockquote {
       font-size: 1.04rem;
       line-height: 1.55;
       margin: 4px 0 14px 0;
       max-width: none;
+      color: var(--km-text) !important;
     }
     .rec-grid .rec-item .author {
       display: block;
       line-height: 1.45;
       margin-top: auto;
+      color: var(--km-text-muted) !important;
+    }
+    .rec-grid .rec-item .author strong {
+      color: var(--km-text) !important;
     }
 
     /* Full-Width 2x2 Grid for What I Do Best */
@@ -156,23 +198,27 @@
     /* Full-Width AI & Applied Technology Block */
     .full-width-ai-block {
       margin-top: 40px;
-      padding: 28px 32px;
-      background: var(--card, #ffffff);
-      border: 1px solid var(--line, #e2e8f0);
+      padding: 24px 26px;
+      background: var(--km-surface);
+      color: var(--km-text);
+      border: 1px solid var(--km-border);
       border-radius: 16px;
     }
     .full-width-ai-block h3 {
       margin: 0 0 10px 0;
+      color: var(--km-text);
     }
     .full-width-ai-block p {
       margin: 0;
       max-width: none;
+      color: var(--km-text-muted);
     }
 
     /* Experience Resume Callout Note */
     .exp-resume-note {
-      background: var(--card, #ffffff);
-      border-left: 4px solid var(--ac, #0e7c86);
+      background: var(--km-surface);
+      color: var(--km-text);
+      border-left: 4px solid var(--km-accent);
       padding: 14px 18px;
       border-radius: 0 10px 10px 0;
       font-size: 0.96rem;
@@ -190,7 +236,7 @@
       object-fit: cover;
       object-position: center top;
       border-radius: 14px;
-      border: 1px solid rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--km-border);
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
       display: block;
     }
@@ -199,21 +245,21 @@
     .kim-proj-list {
       display: flex !important;
       flex-direction: column !important;
-      border-top: 1px solid #e5e7eb !important;
+      border-top: 1px solid var(--km-border) !important;
     }
     .kim-proj-row {
       display: flex !important;
       align-items: center !important;
       gap: 20px !important;
       padding: 18px 12px !important;
-      border-bottom: 1px solid #e5e7eb !important;
+      border-bottom: 1px solid var(--km-border) !important;
       text-decoration: none !important;
-      color: #111827 !important;
+      color: var(--km-text) !important;
       border-radius: 10px !important;
       transition: background 0.18s ease, transform 0.18s ease;
     }
     .kim-proj-row:hover {
-      background: rgba(15, 23, 42, 0.03) !important;
+      background: var(--km-surface-alt) !important;
       transform: translateX(3px);
     }
     .kim-proj-thumb {
@@ -222,7 +268,7 @@
       flex-shrink: 0 !important;
       border-radius: 12px !important;
       overflow: hidden !important;
-      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      border: 1px solid var(--km-border) !important;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
       background: #f8fafc !important;
       display: flex !important;
@@ -276,17 +322,17 @@
       min-width: 0 !important;
     }
     .kim-proj-content h3 {
-      margin: 0 0 4px 0 !important;
+      margin: 0 0 6px 0 !important;
       font-size: 1.08rem !important;
       font-weight: 800 !important;
-      color: #111827 !important;
+      color: var(--km-text) !important;
       display: flex !important;
       align-items: center !important;
       gap: 6px !important;
     }
     .kim-arrow {
       font-size: 0.95rem;
-      opacity: 0.55;
+      opacity: 0.65;
       transition: transform 0.18s ease, opacity 0.18s ease;
     }
     .kim-proj-row:hover .kim-arrow {
@@ -294,17 +340,17 @@
       opacity: 1;
     }
     .kim-proj-desc {
-      margin: 0 0 5px 0 !important;
+      margin: 0 0 6px 0 !important;
       font-size: 0.94rem !important;
-      line-height: 1.42 !important;
-      color: #374151 !important;
+      line-height: 1.45 !important;
+      color: var(--km-text-muted) !important;
     }
     .kim-proj-value {
       margin: 0 !important;
       font-family: 'Bricolage Grotesque', sans-serif !important;
-      font-size: 0.81rem !important;
+      font-size: 0.82rem !important;
       font-weight: 600 !important;
-      color: #15803d !important;
+      color: var(--km-green) !important;
     }
 
     @media (max-width: 640px) {
@@ -312,10 +358,23 @@
         flex-direction: column !important;
         align-items: flex-start !important;
         gap: 12px !important;
+        padding: 18px 4px !important;
       }
       .kim-proj-thumb {
         width: 100% !important;
-        height: 130px !important;
+        height: 112px !important;
+      }
+      .nav {
+        gap: 10px !important;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .nav-btn {
+        font-size: 0.84rem !important;
+        padding: 5px 9px !important;
       }
     }
 
@@ -328,18 +387,18 @@
       margin-top: 22px;
       max-width: 560px;
       border-radius: 12px;
-      border: 1px solid rgba(15, 23, 42, 0.18);
-      background: #ffffff;
+      border: 1px solid var(--km-border);
+      background: var(--km-surface);
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .kim-ai-callout:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
     }
     .kim-ai-callout-badge {
-      background: #111827;
+      background: #0e7c86;
       color: #ffffff;
       font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 11px;
@@ -358,46 +417,58 @@
       font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 16px;
       font-weight: 800;
-      color: #111827;
+      color: var(--km-text);
     }
     .kim-ai-callout-body span {
       font-family: 'Source Serif 4', serif;
       font-size: 13.5px;
-      color: #4b5563;
+      color: var(--km-text-muted);
       line-height: 1.35;
     }
     #kim-chat-launcher {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      right: 16px;
       z-index: 9998;
-      background: #111827;
+      background: #0e7c86;
       color: #ffffff;
       font-family: 'Bricolage Grotesque', sans-serif;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      padding: 13px 20px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.25);
-      transition: transform 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
     #kim-chat-launcher:hover {
+      background: #0b636b;
       transform: translateY(-2px);
+    }
+    @media (max-width: 640px) {
+      #kim-chat-launcher {
+        padding: 10px 15px;
+        font-size: 13px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        right: 12px;
+      }
+      footer {
+        padding-bottom: 72px !important;
+      }
     }
     #kim-chat-modal {
       position: fixed;
-      bottom: 80px;
-      right: 22px;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      right: 16px;
       width: 380px;
       max-width: calc(100vw - 32px);
-      height: 510px;
+      height: 500px;
       max-height: calc(100vh - 110px);
       background: #ffffff;
       color: #111827;
       border-radius: 16px;
-      box-shadow: 0 18px 45px rgba(17, 24, 39, 0.22);
+      box-shadow: 0 18px 45px rgba(17, 24, 39, 0.28);
       border: 1px solid #e5e7eb;
       display: flex;
       flex-direction: column;
@@ -440,6 +511,7 @@
       flex-direction: column;
       gap: 10px;
       background: #f9fafb;
+      color: #111827;
       font-family: 'Source Serif 4', serif;
     }
     .kim-msg {
@@ -452,6 +524,7 @@
     }
     .kim-bot {
       background: #ffffff;
+      color: #111827;
       border: 1px solid #e5e7eb;
       align-self: flex-start;
     }
@@ -495,6 +568,8 @@
       padding: 9px 12px;
       font-family: 'Source Serif 4', serif;
       font-size: 14px;
+      color: #111827;
+      background: #ffffff;
       outline: none;
     }
     #kim-chat-send {
@@ -516,12 +591,12 @@
       padding: 18px 0;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid #e5e7eb;
-      border-bottom: 1px solid #e5e7eb;
+      border-top: 1px solid var(--km-border);
+      border-bottom: 1px solid var(--km-border);
     }
     .proof-strip li {
       padding: 4px 20px;
-      border-right: 1px solid #e5e7eb;
+      border-right: 1px solid var(--km-border);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -544,8 +619,13 @@
       font-family: 'Source Serif 4', serif;
       font-size: 0.9rem;
       line-height: 1.4;
-      color: #4b5563;
+      color: var(--km-text-muted);
     }
+    .metric-primary { color: var(--km-text); }
+    .metric-green { color: var(--km-green); }
+    .metric-teal { color: var(--km-accent); }
+    .metric-amber { color: var(--km-amber); }
+
     @media (max-width: 768px) {
       .proof-strip {
         grid-template-columns: repeat(2, 1fr);
@@ -557,6 +637,9 @@
       }
       .proof-strip li:nth-child(odd) {
         padding-left: 0;
+      }
+      .proof-strip li:nth-child(even) {
+        padding-left: 16px;
       }
     }
   </style>
@@ -571,7 +654,7 @@
       <a href="#recommendations" class="nav-btn">Recommendations</a>
       <a href="#projects" class="nav-btn">Projects</a>
       <a href="#experience" class="nav-btn">Experience</a>
-      <a href="Kimberly_Madison_Resume_12.2.26.pdf" class="nav-btn" target="_blank" rel="noopener">Resume</a>
+      <a href="Kimberly%20Madison_Resume_12.2.26.pdf" class="nav-btn" target="_blank" rel="noopener">Resume</a>
       <a href="https://calendar.app.google/pkdnP5stSxEqqpKQ8" class="nav-btn nav-btn-cta" target="_blank" rel="noopener">Book a Call</a>
     </div>
   </nav>
@@ -584,7 +667,7 @@
         <h1 style="font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.12;">Scaling customer success and operations with AI.</h1>
         <p class="lead">Business and customer-focused leader with 15+ years of experience driving growth, building strong client and partner relationships, and improving business performance across high-growth technology and global services organizations.</p>
         <a class="btn" href="projects/customer-health-dashboard.html">Read the case study</a>
-        <a class="btn o" href="Kimberly_Madison_Resume_12.2.26.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
+        <a class="btn o" href="Kimberly%20Madison_Resume_12.2.26.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
 
         <div class="kim-ai-callout" onclick="openKimAgent()" role="button" tabindex="0">
           <div class="kim-ai-callout-badge">AI CHIEF OF STAFF</div>
@@ -605,19 +688,19 @@
     <section class="proof-section">
       <ul class="proof-strip">
         <li>
-          <b style="color:#14213d;">$100M+</b>
+          <b class="metric-primary">$100M+</b>
           <span>Revenue overseen across 65 enterprise clients</span>
         </li>
         <li>
-          <b style="color:#16a34a;">17% to 5%</b>
+          <b class="metric-green">17% to 5%</b>
           <span>Churn reduced (+30% retention) via health insights &amp; feedback loops</span>
         </li>
         <li>
-          <b style="color:#0e7c86;">85%</b>
+          <b class="metric-teal">85%</b>
           <span>Faster response times (+40% team capacity) via AI automation</span>
         </li>
         <li>
-          <b style="color:#d97706;">25%</b>
+          <b class="metric-amber">25%</b>
           <span>Faster project delivery from operational gap analyses</span>
         </li>
       </ul>
@@ -830,7 +913,7 @@
     <!-- EXPERIENCE -->
     <section id="experience">
       <h2>Experience</h2>
-      <p class="exp-resume-note">Highlights from my recent leadership roles below—view my <a href="Kimberly_Madison_Resume_12.2.26.pdf" target="_blank" rel="noopener">full resume (PDF)</a> or <a href="#contact" onclick="openKimAgent(); return false;">consult my AI Chief of Staff</a> for complete career history and detailed Q&amp;A.</p>
+      <p class="exp-resume-note">Highlights from my recent leadership roles below—view my <a href="Kimberly%20Madison_Resume_12.2.26.pdf" target="_blank" rel="noopener">full resume (PDF)</a> or <a href="#contact" onclick="openKimAgent(); return false;">consult my AI Chief of Staff</a> for complete career history and detailed Q&amp;A.</p>
 
       <article class="xr">
         <div class="xl">
@@ -905,7 +988,7 @@
       <a class="btn" href="https://calendar.app.google/pkdnP5stSxEqqpKQ8" target="_blank" rel="noopener">Book an Appointment</a>
       <a class="btn o" href="mailto:kimberlymadison05@gmail.com?subject=Opportunity%20for%20Kimberly">Email me</a>
       <a class="btn o" href="https://www.linkedin.com/in/kimberly-madison-b375081b/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      <a class="btn o" href="Kimberly_Madison_Resume_12.2.26.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
+      <a class="btn o" href="Kimberly%20Madison_Resume_12.2.26.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
     </section>
   </main>
   <footer>
@@ -913,7 +996,7 @@
     <a href="mailto:kimberlymadison05@gmail.com">kimberlymadison05@gmail.com</a> &nbsp;&bull;&nbsp;
     <a href="https://calendar.app.google/pkdnP5stSxEqqpKQ8" target="_blank" rel="noopener">Book a Call</a> &nbsp;&bull;&nbsp;
     <a href="https://www.linkedin.com/in/kimberly-madison-b375081b/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&bull;&nbsp;
-    <a href="Kimberly_Madison_Resume_12.2.26.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    <a href="Kimberly%20Madison_Resume_12.2.26.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
   </footer>
 </div>
 
