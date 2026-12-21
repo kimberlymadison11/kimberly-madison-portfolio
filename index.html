@@ -725,7 +725,7 @@
           <b class="metric-teal">85% Faster</b>
           <span>Support response times (+40% team capacity) via AI automation</span>
         </li>
-        <li>
+<li>
           <b class="metric-amber">$550K+</b>
           <span>Direct incremental revenue driven via renewals &amp; expansion</span>
         </li>
@@ -1078,4 +1078,57 @@
   }
 
   function appendKimMessage(text, sender) {
-    const container = document.getElementById("
+    const container = document.getElementById("kim-chat-messages");
+    const div = document.createElement("div");
+    div.className = "kim-msg " + (sender === "user" ? "kim-user" : "kim-bot");
+    div.textContent = text;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  async function sendKimMessage(message) {
+    const starters = document.getElementById("kim-starters");
+    if (starters) starters.style.display = "none";
+
+    appendKimMessage(message, "user");
+    kimHistory.push({ role: "user", content: message });
+
+    const container = document.getElementById("kim-chat-messages");
+    const typing = document.createElement("div");
+    typing.className = "kim-msg kim-bot";
+    typing.textContent = "Thinking...";
+    container.appendChild(typing);
+    container.scrollTop = container.scrollHeight;
+
+    try {
+      const res = await fetch(KIM_AGENT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, history: kimHistory })
+      });
+      const data = await res.json();
+      typing.remove();
+      const reply = data.reply || data.response || "Sorry, I couldn't generate a response right now.";
+      appendKimMessage(reply, "bot");
+      kimHistory.push({ role: "assistant", content: reply });
+    } catch (err) {
+      typing.remove();
+      appendKimMessage("Connection error—please try again in a moment.", "bot");
+    }
+  }
+
+  function sendQuickPrompt(prompt) {
+    sendKimMessage(prompt);
+  }
+
+  function handleKimSubmit(e) {
+    e.preventDefault();
+    const input = document.getElementById("kim-chat-input");
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = "";
+    sendKimMessage(msg);
+  }
+</script>
+</body>
+</html>
