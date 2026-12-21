@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Parcelwren weekly renewal report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #181c24);
+      --ink: light-dark(#111827, #f3f4f6);
+      --mut: light-dark(#4b5563, #cbd5e1);
+      --rule: light-dark(#e2e8f0, #2e3545);
+      --ok: light-dark(#15803d, #4ade80);
+      --risk: light-dark(#b3261e, #ff8a7e);
+      --band: light-dark(#0e7c86, #0b636b);
+    }
+    :root[data-theme=light] { color-scheme: light; }
+    :root[data-theme=dark] { color-scheme: dark; }
+
+    * { box-sizing: border-box; min-width: 0; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 Inter, system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    .w { max-width: 1120px; margin: auto; padding-inline: 20px; }
+    h1, h2, .n {
+      font-family: "Libre Caslon Text", Georgia, serif;
+      font-weight: 400;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    h1 { font-size: clamp(32px, 5vw, 50px); margin: .3em 0 .5em; max-width: 20ch; }
+    h2 { font-size: 26px; margin: 0 0 16px; }
+    p { max-width: 68ch; margin: 0 0 12px; }
+    .m { color: var(--mut); font-size: 14px; }
+
+    .top { background: var(--band); color: #fff; padding-block: 10px; font-size: 14px; }
+    .top a { color: #fff; }
+    .g { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; padding-bottom: 48px; }
+    .r { padding: 13px 0; border-top: 1px solid var(--rule); }
+    .r div:first-child { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .bar { height: 22px; margin: 6px 0; background: var(--ok); }
+    .risk .bar { background: var(--risk); }
+    .risk .s { color: var(--risk); }
+    .s { font-weight: 600; color: var(--ok); }
+    .f { border-top: 1px solid var(--rule); padding: 14px 0; }
+    .n { font-size: 36px; font-variant-numeric: tabular-nums; }
+
+    .b { border-top: 1px solid var(--rule); padding-block: 40px; }
+    ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 48px; }
+    li { break-inside: avoid; margin-bottom: 14px; padding-left: 4px; }
+    .t { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .t p { margin: 4px 0 0; }
+
+    @media (max-width: 760px) {
+      .g { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      ol { columns: 1; }
+      .t { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="w">
+      <a href="customer-success-agent-team.html">Back to the project</a> &middot;
+      <a href="../index.html">Portfolio</a> &middot;
+      Fictional company, customers and figures
+    </div>
+  </div>
+
+  <main class="w">
+    <p class="m" style="margin-top:28px">Parcelwren weekly renewal report, December 21, 2026</p>
+    <h1>70% of the value renewing in the next 120 days is at risk</h1>
+    <div class="g">
+      <section aria-label="Renewals by date"><div id="bars"></div></section>
+      <aside>
+        <div class="f"><div class="n">$560,400</div>renews by April 20, 2027</div>
+        <div class="f"><div class="n" style="color:var(--risk)">$392,400</div>is at risk, across four accounts</div>
+        <div class="f"><div class="n">$168,000</div>is on track, all of it Marlpit Outdoor</div>
+        <div class="f m">At risk means one of our rules was tripped. It doesn't predict a loss. Quillfeather's usage is steady, and its main contact told us he'd be quiet until the holidays end.</div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="b">
+    <div class="w">
+      <h2>Nine decisions are waiting for a person</h2>
+      <ol id="q"></ol>
+      <p class="m">Nothing has been sent to a customer. Every email is a draft until someone approves it.</p>
+    </div>
+  </section>
+
+  <section class="b">
+    <div class="w">
+      <h2>What we don't know</h2>
+      <div class="t">
+        <div>
+          <b>Northbeck Supply's seats</b>
+          <p>The contract summary (April 10, 2026) says 150. The admin export (December 14, 2026) says 138. This report uses the contract. At 138, the value would be $198,000, which is $12,000 less.</p>
+        </div>
+        <div>
+          <b>Tansy &amp; Co's contract</b>
+          <p>It isn't on file, so its seats, value and renewal date are UNKNOWN. It is left out of every total.</p>
+        </div>
+        <div>
+          <b>Hollin &amp; Reed's contact</b>
+          <p>An email to our main contact bounced on December 7. We don't know who replaced her, or the contract's notice terms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="b">
+    <div class="w">
+      <h2>Outside the 120 days</h2>
+      <p>Juniper Vale ($90,000) renews May 31, 2027 and is on track. Brasswick Audio ($66,000) renews August 15, 2027 and is on watch after 68 quiet days. With them, the book is $716,400 across seven accounts.</p>
+      <p class="m">This is the first report, so there is no change from last week to show. Demo by Kimberly Madison, built with Claude.</p>
+    </div>
+  </section>
+
+  <script>
+    {
+      const d = [
+        ["Jan 31", "Hollin & Reed", 84000, 1, "Urgent", "Quiet for 53 days, and the main contact seems to have left"],
+        ["Feb 12", "Marlpit Outdoor", 168000, 0, "On track", "May need 12 more seats for a new Reno warehouse"],
+        ["Feb 28", "Saltbox Kitchen", 26400, 1, "Hot", "Asked for 20% off and says another tool is cheaper"],
+        ["Mar 19", "Quillfeather Books", 72000, 1, "Urgent", "Quiet for 48 days, with steady usage"],
+        ["Apr 10", "Northbeck Supply", 210000, 1, "At risk", "A connector we promised is 21 days overdue, with no new date"]
+      ];
+      const q = [
+        ["Saltbox Kitchen", "Approve the reply, and decide on 20% off ($5,280) or monthly billing."],
+        ["Northbeck Supply", "Blocked until Mei confirms a delivery date or a plain status."],
+        ["Hollin & Reed", "Call the co-founder by December 23."],
+        ["Quillfeather Books", "Send a short email by December 23, in place of a call."],
+        ["Marlpit Outdoor", "Approve the renewal email, with 12 seats at $12,000 a year."],
+        ["Northbeck Supply", "Confirm which seat count is right."],
+        ["Tansy & Co", "File the signed contract."],
+        ["Brasswick Audio", "Book a January check-in."],
+        ["Marlpit Outdoor", "Hold the case study request until the renewal is signed."]
+      ];
+      const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      document.getElementById("bars").innerHTML = d.map(([t, n, v, k, s, w]) =>
+        `<div class="r ${k ? "risk" : ""}"><div><span><b>${e(n)}</b>, ${e(t)}</span><span>$${v.toLocaleString("en-US")}</span></div><div class="bar" style="width:${v / 2100}%"></div><div><span class="s">${e(s)}.</span> ${e(w)}</div></div>`
+      ).join("");
+      document.getElementById("q").innerHTML = q.map(([a, b]) =>
+        `<li><b>${e(a)}.</b> ${e(b)}</li>`
+      ).join("");
+    }
+  </script>
+</body>
+</html>
