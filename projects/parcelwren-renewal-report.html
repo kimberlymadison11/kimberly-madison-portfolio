@@ -90,7 +90,7 @@
 
   <section class="b">
     <div class="w">
-      <h2>Nine decisions are waiting for a person</h2>
+      <h2>Ten decisions are waiting for a person</h2>
       <ol id="q"></ol>
       <p class="m">Nothing has been sent to a customer. Every email is a draft until someone approves it.</p>
     </div>
@@ -120,7 +120,7 @@
     <div class="w">
       <h2>Outside the 120 days</h2>
       <p>Juniper Vale ($90,000) renews May 31, 2027 and is on track. Brasswick Audio ($66,000) renews August 15, 2027 and is on watch after 68 quiet days. With them, the book is $716,400 across seven accounts.</p>
-      <p class="m">This is the first report, so there is no change from last week to show. Demo by Kimberly Madison, built with Claude.</p>
+      <p class="m">This is the first report, so there is no change from last week to show. Demo by Kimberly Madison.</p>
     </div>
   </section>
 
@@ -128,21 +128,22 @@
     {
       const d = [
         ["Jan 31", "Hollin & Reed", 84000, 1, "Urgent", "Quiet for 53 days, and the main contact seems to have left"],
-        ["Feb 12", "Marlpit Outdoor", 168000, 0, "On track", "May need 12 more seats for a new Reno warehouse"],
+        ["Feb 12", "Marlpit Outdoor", 168000, 0, "On track", "May need 12 to 25 more seats for a new Reno warehouse"],
         ["Feb 28", "Saltbox Kitchen", 26400, 1, "Hot", "Asked for 20% off and says another tool is cheaper"],
         ["Mar 19", "Quillfeather Books", 72000, 1, "Urgent", "Quiet for 48 days, with steady usage"],
         ["Apr 10", "Northbeck Supply", 210000, 1, "At risk", "A connector we promised is 21 days overdue, with no new date"]
       ];
       const q = [
-        ["Saltbox Kitchen", "Approve the reply, and decide on 20% off ($5,280) or monthly billing."],
-        ["Northbeck Supply", "Blocked until Mei confirms a delivery date or a plain status."],
-        ["Hollin & Reed", "Call the co-founder by December 23."],
-        ["Quillfeather Books", "Send a short email by December 23, in place of a call."],
-        ["Marlpit Outdoor", "Approve the renewal email, with 12 seats at $12,000 a year."],
+        ["Saltbox Kitchen", "Decide on 20% off ($5,280) or monthly billing by December 22, then send one answer."],
+        ["Northbeck Supply", "Ask Mei for a delivery date, then approve the overdue update."],
+        ["Hollin & Reed", "Check the notice terms, then call the co-founder today. Two contact deadlines have passed."],
+        ["Quillfeather Books", "Approve a one-line note, due December 22."],
+        ["Marlpit Outdoor", "Approve the renewal email, with 12 to 25 more seats for Reno."],
+        ["All five renewals", "Write the renewal plans. Every one is past its deadline."],
         ["Northbeck Supply", "Confirm which seat count is right."],
-        ["Tansy & Co", "File the signed contract."],
-        ["Brasswick Audio", "Book a January check-in."],
-        ["Marlpit Outdoor", "Hold the case study request until the renewal is signed."]
+        ["Tansy & Co", "Find and file the signed contract."],
+        ["Brasswick Audio", "Call after 68 quiet days, and offer January."],
+        ["Marlpit Outdoor", "Hold the quote request until the renewal is signed."]
       ];
       const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       document.getElementById("bars").innerHTML = d.map(([t, n, v, k, s, w]) =>
