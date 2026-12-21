@@ -1080,54 +1080,51 @@
   function appendKimMessage(text, sender) {
     const container = document.getElementById("kim-chat-messages");
     const div = document.createElement("div");
-    div.className = "kim-msg " + (sender === "user" ? "kim-user" : "kim-bot");
+    div.className = `kim-msg ${sender === "user" ? "kim-user" : "kim-bot"}`;
     div.textContent = text;
     container.appendChild(div);
     container.scrollTop = container.scrollHeight;
+    return div;
   }
 
-  async function sendKimMessage(message) {
+  function sendQuickPrompt(text) {
     const starters = document.getElementById("kim-starters");
-    if (starters) starters.style.display = "none";
-
-    appendKimMessage(message, "user");
-    kimHistory.push({ role: "user", content: message });
-
-    const container = document.getElementById("kim-chat-messages");
-    const typing = document.createElement("div");
-    typing.className = "kim-msg kim-bot";
-    typing.textContent = "Thinking...";
-    container.appendChild(typing);
-    container.scrollTop = container.scrollHeight;
-
-    try {
-      const res = await fetch(KIM_AGENT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history: kimHistory })
-      });
-      const data = await res.json();
-      typing.remove();
-      const reply = data.reply || data.response || "Sorry, I couldn't generate a response right now.";
-      appendKimMessage(reply, "bot");
-      kimHistory.push({ role: "assistant", content: reply });
-    } catch (err) {
-      typing.remove();
-      appendKimMessage("Connection error—please try again in a moment.", "bot");
-    }
-  }
-
-  function sendQuickPrompt(prompt) {
-    sendKimMessage(prompt);
+    if (starters) starters.remove();
+    submitKimMessage(text);
   }
 
   function handleKimSubmit(e) {
     e.preventDefault();
     const input = document.getElementById("kim-chat-input");
-    const msg = input.value.trim();
-    if (!msg) return;
+    const text = input.value.trim();
+    if (!text) return;
     input.value = "";
-    sendKimMessage(msg);
+    const starters = document.getElementById("kim-starters");
+    if (starters) starters.remove();
+    submitKimMessage(text);
+  }
+
+  async function submitKimMessage(text) {
+    appendKimMessage(text, "user");
+    kimHistory.push({ role: "user", content: text });
+    const loadingDiv = appendKimMessage("Thinking...", "bot");
+
+    try {
+      const res = await fetch(KIM_AGENT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: kimHistory }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.reply) {
+        throw new Error(data.error || `Server error (${res.status})`);
+      }
+      loadingDiv.textContent = data.reply;
+      kimHistory.push({ role: "assistant", content: data.reply });
+    } catch (err) {
+      loadingDiv.textContent =
+        "I couldn't connect right now—please email Kim directly at kimberlymadison05@gmail.com!";
+    }
   }
 </script>
 </body>
